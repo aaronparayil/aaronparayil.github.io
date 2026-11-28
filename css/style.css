@@ -116,13 +116,92 @@ button:focus-visible {
   50% { opacity: 0; }
 }
 
+/* Big display titles: the loud moment in each section */
 .section-title {
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.75rem, 10vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* Word-by-word reveal (spans added by js/main.js) */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word > span {
+  display: inline-block;
+}
+
+.js .split-word > span {
+  transform: translateY(110%);
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Lenis does the smoothing, so the browser's own smooth scrolling must be off */
+html.lenis,
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Marquee band of live numbers */
+.marquee {
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: clamp(0.9rem, 2vw, 1.4rem) 0;
+  border-block: 1px solid var(--accent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mq-item {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4.5vw, 3.75rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0 clamp(1rem, 2.5vw, 2rem);
+}
+
+.mq-item b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mq-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
 }
 
 /* Section wrapper */
@@ -1457,8 +1536,28 @@ button:focus-visible {
 
 /* ── 11. CONTACT ────────────────────────────────────────────── */
 .contact-heading {
-  max-width: 16ch;
-  margin-bottom: 1.25rem;
+  font-size: clamp(3rem, 13vw, 12.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.contact-heading a {
+  transition: color var(--transition-fast);
+}
+
+.contact-heading a:hover,
+.contact-heading a:focus-visible {
+  color: var(--accent);
+}
+
+.contact-arrow {
+  display: inline-block;
+  font-size: 0.55em;
+  vertical-align: 0.45em;
+  transition: transform var(--transition);
+}
+
+.contact-heading a:hover .contact-arrow {
+  transform: translate(0.08em, -0.08em);
 }
 
 .contact-sub {
@@ -1505,6 +1604,47 @@ button:focus-visible {
 @media (max-width: 900px) {
   .contact-info-list {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Contact list on the left, signature signing off on the right */
+.contact-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.contact-bottom .contact-info-list {
+  flex: 1 1 auto;
+}
+
+.signoff {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--text);
+}
+
+.signature {
+  display: block;
+  height: clamp(200px, 24vw, 320px);
+  width: auto;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .contact-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .signoff {
+    align-self: flex-end;
+    margin-top: 1rem;
+  }
+
+  .signature {
+    height: 190px;
   }
 }
 

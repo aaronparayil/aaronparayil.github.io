@@ -124,6 +124,9 @@
     el('since').textContent = `since ${dateFmt.format(new Date(d.first))}`;
     el('stars').textContent = d.stars;
     label.textContent = 'Live from GitHub';
+    // Share with the marquee (js/main.js)
+    window.__liveStats = d;
+    document.dispatchEvent(new CustomEvent('livestats', { detail: d }));
     box.classList.add('is-live');
   }
 

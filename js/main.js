@@ -1,6 +1,7 @@
 /**
  * main.js
- * Hero entrance, GSAP + ScrollTrigger reveals, navbar / mobile menu,
+ * Hero entrance, smooth scrolling (Lenis), scroll motion, big-title
+ * reveals, the live-numbers marquee, GSAP + ScrollTrigger reveals, navbar / mobile menu,
  * active nav link.
  *
  * Aaron Koshy Parayil Portfolio — main.js
@@ -182,6 +183,7 @@
         mobileNav.classList.toggle('open', isOpen);
         mobileNav.inert = !isOpen;
         document.body.style.overflow = isOpen ? 'hidden' : '';
+        if (window.__lenis) { if (isOpen) window.__lenis.stop(); else window.__lenis.start(); }
       };
 
       hamburger.addEventListener('click', () => {
@@ -323,7 +325,8 @@
           pin: true,
           scrub: 0.8,
           refreshPriority: 1, // may be built after the triggers further down the page
-          snap: {
+          // Snapping fights smooth scrolling, so panels only snap without it
+          snap: window.__lenis ? false : {
             snapTo: (value) => gsap.utils.snap(snapPoints(), value),
             duration: { min: 0.25, max: 0.7 },
             delay: 0.12,
@@ -415,6 +418,185 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════
+     7. SMOOTH SCROLLING (Lenis) — wheel and trackpad glide to a stop;
+     touch screens keep their own native scrolling
+  ═══════════════════════════════════════════════════════════════ */
+  function initSmoothScroll(pageRevealed) {
+    if (typeof Lenis === 'undefined') return null;
+
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.__lenis = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Hold still while the loader is up
+    lenis.stop();
+    pageRevealed.then(() => lenis.start());
+
+    // In-page links glide too, landing just below the fixed header
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute('href');
+      const target = id === '#' ? null : document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const offset = id === '#hero' ? 0 : -(document.querySelector('.navbar-custom')?.offsetHeight || 0);
+      lenis.scrollTo(target, { offset, duration: 1.2 });
+      history.replaceState(null, '', id);
+    });
+
+    return lenis;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     8. HERO — the name drifts up line by line as you scroll away,
+     while the card and keyboard hang back
+  ═══════════════════════════════════════════════════════════════ */
+  function initHeroParallax() {
+    const hero = document.querySelector('#hero');
+    if (!hero) return;
+    const scrub = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+
+    gsap.to('.hero-name .name-line', {
+      y: (i) => -(i + 1) * 45,
+      ease: 'none',
+      scrollTrigger: scrub,
+    });
+    gsap.to(['.hero-tagline', '.hero-ctas'], { y: -40, ease: 'none', scrollTrigger: { ...scrub } });
+    gsap.to('.hero-right', { y: 90, ease: 'none', scrollTrigger: { ...scrub } });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     9. BIG TITLES — each word slides up into view the first time the
+     title comes on screen
+  ═══════════════════════════════════════════════════════════════ */
+  function splitWords(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const outer = document.createElement('span');
+        outer.className = 'split-word';
+        const inner = document.createElement('span');
+        inner.textContent = part;
+        outer.append(inner);
+        frag.append(outer);
+      });
+      node.replaceWith(frag);
+    });
+    return el.querySelectorAll('.split-word > span');
+  }
+
+  function initTitleReveals() {
+    document.querySelectorAll('.section-title').forEach((title) => {
+      const words = splitWords(title);
+      const inPinnedTrack = title.closest('.showcase');
+      // Take over from the CSS starting offset (GSAP would otherwise read
+      // it as a fixed pixel offset and leave the words pushed down)
+      gsap.set(words, { y: 0, yPercent: 110 });
+      gsap.to(words, {
+        yPercent: 0,
+        duration: 1.1,
+        ease: 'expo.out',
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: inPinnedTrack ? inPinnedTrack : title,
+          start: inPinnedTrack ? 'top 75%' : 'top 88%',
+          once: true,
+        },
+      });
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     10. MARQUEE — a band of live numbers that drifts sideways, speeds
+     up with your scrolling and follows its direction
+  ═══════════════════════════════════════════════════════════════ */
+  function initMarquee() {
+    const band = document.querySelector('.marquee');
+    const track = band && band.querySelector('.marquee-track');
+    if (!track) return;
+
+    // Live numbers from js/live-stats.js, whenever they arrive
+    const fill = (d) => {
+      if (!d) return;
+      band.querySelectorAll('[data-mq]').forEach((el) => {
+        const v = d[el.dataset.mq];
+        if (v !== undefined && v !== null) el.textContent = v;
+      });
+    };
+    fill(window.__liveStats);
+    document.addEventListener('livestats', (e) => fill(e.detail));
+
+    // Two copies side by side, so the loop is seamless
+    const group = track.querySelector('.marquee-group');
+    track.append(group.cloneNode(true));
+
+    let x = 0;
+    let dir = -1;
+    let lastY = window.scrollY;
+    gsap.ticker.add((time, deltaMs) => {
+      const dt = Math.min(deltaMs, 50) / 1000;
+      const dy = window.scrollY - lastY;
+      lastY = window.scrollY;
+      const velocity = dt ? dy / dt : 0; // px per second
+      if (Math.abs(velocity) > 20) dir = velocity > 0 ? -1 : 1;
+      const speed = 70 + Math.min(Math.abs(velocity) * 0.5, 1400);
+      const width = group.offsetWidth;
+      if (!width) return;
+      x += dir * speed * dt;
+      if (x <= -width) x += width;
+      if (x > 0) x -= width;
+      track.style.transform = `translate3d(${x}px, 0, 0)`;
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     11. SIGNATURE — signs off the page. The ink is a traced outline,
+     revealed through a mask of pen lines (its centre lines, in writing
+     order) that are drawn in one after another, like a pen moving
+  ═══════════════════════════════════════════════════════════════ */
+  function initSignature() {
+    const svg = document.querySelector('.signature');
+    if (!svg || !svg.querySelector('.sig-pen path')) return;
+
+    const pens = [...svg.querySelectorAll('.sig-pen path')];
+    const width = parseFloat(svg.dataset.pen) || 14;
+    const lengths = pens.map((p) => p.getTotalLength());
+    const total = lengths.reduce((a, b) => a + b, 0);
+    const speed = total / 2.4; // units per second: about 2.4s of writing
+
+    const pen = gsap.timeline({ paused: true });
+    pens.forEach((p, i) => {
+      const len = lengths[i] + 1;
+      // Dash the line so all of it starts hidden, caps included
+      gsap.set(p, { strokeDasharray: `${len} ${len + width * 2}`, strokeDashoffset: len + width });
+      // Underline flourishes are quick flicks, not careful letters
+      const fast = p.classList.contains('fl') ? 2.6 : 1;
+      pen.to(p, {
+        strokeDashoffset: 0,
+        duration: Math.max(0.05, lengths[i] / speed / fast),
+        ease: 'none',
+      }, i ? '>0.025' : 0);
+    });
+
+    // Ease the whole signature, so the pen starts and finishes gently
+    ScrollTrigger.create({
+      trigger: svg,
+      start: 'bottom 92%',
+      once: true,
+      onEnter: () => gsap.to(pen, { progress: 1, duration: pen.duration(), ease: 'power1.inOut' }),
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
      BOOT
   ═══════════════════════════════════════════════════════════════ */
   function boot() {
@@ -440,10 +622,15 @@
     waitForGSAP(() => {
       gsap.registerPlugin(ScrollTrigger);
 
+      initSmoothScroll(pageRevealed);
       initHeroAnimation(pageRevealed);
+      initHeroParallax();
+      initTitleReveals();
+      initMarquee();
       initProjectShowcase();
       initCardTilt();
       initScrollAnimations();
+      initSignature();
 
       // Refresh ScrollTrigger after fonts/images load
       window.addEventListener('load', () => {
