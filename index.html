@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- ── Custom Styles ── -->
-  <link rel="stylesheet" href="css/style.css?v=35" />
+  <link rel="stylesheet" href="css/style.css?v=40" />
 
   <!-- Hero portrait loads early -->
   <link rel="preload" as="image" href="assets/images/aaron-portrait.webp?v=2" />
@@ -93,6 +93,14 @@
        HERO
   ══════════════════════════════════════════════════════════ -->
   <section id="hero" aria-label="Introduction">
+    <!-- Control room: live status of my sites, measured from your browser (js/telemetry.js) -->
+    <div class="sysbar" data-t-status>
+      <p class="sys-item sys-status"><span class="sys-dot" aria-hidden="true"></span><span data-t="status">Checking systems…</span></p>
+      <p class="sys-item"><span data-t="services">3 services</span></p>
+      <p class="sys-item">Bengaluru <time class="local-time" datetime="">--:--</time> IST</p>
+      <p class="sys-item sys-deploy">Deployed <span data-t="deploy-ago">recently</span> · <a data-t="deploy-sha" href="https://github.com/aaronparayil/aaronparayil.github.io/commits/main" target="_blank" rel="noopener">main</a></p>
+    </div>
+
     <div class="hero-inner">
 
       <!-- Left: Text content -->
@@ -217,6 +225,31 @@
       </div>
 
     </div>
+
+    <!-- Live telemetry deck (js/telemetry.js; numbers below are fallbacks) -->
+    <div class="tdeck" aria-label="Live telemetry">
+      <div class="tpanel tpanel-latency">
+        <p class="tp-label"><span class="tp-dot" aria-hidden="true"></span>Latency to aaronkp.tech</p>
+        <p class="tp-value"><span data-t="latency">--</span><small>ms</small></p>
+        <canvas class="tp-graph" data-t-graph="latency" aria-hidden="true"></canvas>
+        <p class="tp-sub" data-t="latency-avg">measured from your browser</p>
+      </div>
+      <div class="tpanel">
+        <p class="tp-label"><span class="tp-dot" aria-hidden="true"></span>RaptorSense downloads</p>
+        <p class="tp-value"><span data-t="downloads">246</span></p>
+        <p class="tp-sub"><span data-t="version">v1.9</span> · <span data-t="stars">21</span> stars on GitHub</p>
+      </div>
+      <div class="tpanel">
+        <p class="tp-label"><span class="tp-dot" aria-hidden="true"></span>Last deploy</p>
+        <p class="tp-value tp-value-text"><span data-t="deploy-ago">recently</span></p>
+        <p class="tp-sub" data-t="deploy-msg">this site, from GitHub</p>
+      </div>
+      <div class="tpanel">
+        <p class="tp-label">Credly badges</p>
+        <p class="tp-value">82</p>
+        <p class="tp-sub">77 Google Cloud · GKE, Terraform, CI/CD</p>
+      </div>
+    </div>
   </section>
 
   <!-- Marquee: live numbers drifting sideways, faster as you scroll (js/main.js).
@@ -247,7 +280,7 @@
       <div class="showcase-panel showcase-intro">
         <div>
           <h2 class="section-title" id="projects-heading">Projects</h2>
-          <p class="showcase-lede">Three builds: a desktop app, a browser game and a climate dashboard.</p>
+          <p class="showcase-lede">Three builds: a desktop app, a browser game and a climate dashboard, each health-checked live from your browser.</p>
           <p class="showcase-hint" aria-hidden="true">Keep scrolling <span>→</span></p>
         </div>
       </div>
@@ -260,7 +293,7 @@
         </figure>
 
         <div class="project-body">
-          <p class="project-index">01 / 03</p>
+          <p class="svc-bar" data-svc="raptorsense"><span class="svc-dot" aria-hidden="true"></span><span class="svc-state">Live site</span><span class="svc-ms"></span><span class="svc-push"></span><span class="svc-no">01 / 03</span></p>
           <p class="project-year">Desktop app · Windows &nbsp;/&nbsp; Nov 2026 – now</p>
           <h3 class="project-title" id="project-raptorsense">RaptorSense</h3>
 
@@ -310,7 +343,7 @@
         </figure>
 
         <div class="project-body">
-          <p class="project-index">02 / 03</p>
+          <p class="svc-bar" data-svc="rigbuilder"><span class="svc-dot" aria-hidden="true"></span><span class="svc-state">Live site</span><span class="svc-ms"></span><span class="svc-push"></span><span class="svc-no">02 / 03</span></p>
           <p class="project-year">Browser game · 3D &nbsp;/&nbsp; Aug 2025 – now</p>
           <h3 class="project-title" id="project-rigbuilder">Rig Builder</h3>
 
@@ -350,7 +383,7 @@
         </figure>
 
         <div class="project-body">
-          <p class="project-index">03 / 03</p>
+          <p class="svc-bar" data-svc="havamana"><span class="svc-dot" aria-hidden="true"></span><span class="svc-state">Source on GitHub</span><span class="svc-ms"></span><span class="svc-push"></span><span class="svc-no">03 / 03</span></p>
           <p class="project-year">Web app · ML &nbsp;/&nbsp; Aug–Sep 2026</p>
           <h3 class="project-title" id="project-havamana">HavaMana</h3>
 
@@ -405,40 +438,59 @@
     <div class="container-custom">
 
       <h2 class="section-title" id="experience-heading">Experience</h2>
+      <p class="cert-lede">The changelog: where I've studied and worked, and what I shipped there. Newest first.</p>
 
-      <div class="timeline">
+      <ol class="changelog">
 
-        <div class="timeline-item reveal">
-          <div class="timeline-side">
-            <p class="timeline-date">Nov 2025 – Apr 2026</p>
+        <li class="log-entry is-current reveal">
+          <div class="log-meta">
+            <span class="log-tag">main</span>
+            <span class="log-date">Jun 2023 – now</span>
           </div>
-          <div class="timeline-content">
-            <h3 class="timeline-company">Christ University</h3>
-            <p class="timeline-role">3D development intern (in-house)</p>
-            <ul class="timeline-bullets">
+          <div class="log-body">
+            <h3 class="log-title">CHRIST University, Bengaluru</h3>
+            <p class="log-role">BCA (Honours), final year · graduating May 2027</p>
+            <ul class="log-changes">
+              <li>Building and maintaining RaptorSense, an open-source Windows app with public releases</li>
+              <li>Earned 82 Credly badges, 77 of them from Google Cloud</li>
+              <li>Merit Scholarship, top 5% of my batch</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="log-entry reveal">
+          <div class="log-meta">
+            <span class="log-tag">2025.11</span>
+            <span class="log-date">Nov 2025 – Apr 2026</span>
+          </div>
+          <div class="log-body">
+            <h3 class="log-title">Christ University</h3>
+            <p class="log-role">3D development intern (in-house)</p>
+            <ul class="log-changes">
               <li>Built a 3D avatar that copies a player's movements in real time, using motion-capture techniques.</li>
               <li>Built a virtual court with the real court's dimensions and interactive elements, for training simulations.</li>
               <li>Worked with faculty and researchers to make the avatar and the court more realistic.</li>
             </ul>
           </div>
-        </div>
+        </li>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-side">
-            <p class="timeline-date">Apr – Jun 2024</p>
+        <li class="log-entry reveal">
+          <div class="log-meta">
+            <span class="log-tag">2024.04</span>
+            <span class="log-date">Apr – Jun 2024</span>
           </div>
-          <div class="timeline-content">
-            <h3 class="timeline-company">SFO Technologies</h3>
-            <p class="timeline-role">ERP analyst intern</p>
-            <ul class="timeline-bullets">
+          <div class="log-body">
+            <h3 class="log-title">SFO Technologies</h3>
+            <p class="log-role">ERP analyst intern</p>
+            <ul class="log-changes">
               <li>Analysed process workflows in the company's ERP system to find inefficiencies.</li>
               <li>Helped document how the system behaved and how its processes worked.</li>
               <li>Gave structured feedback and suggestions for improving workflow efficiency.</li>
             </ul>
           </div>
-        </div>
+        </li>
 
-      </div>
+      </ol>
     </div>
   </section>
 
@@ -452,80 +504,109 @@
 
       <h2 class="section-title" id="skills-heading">Skills</h2>
       <p class="cert-lede">
-        Cloud is where I'm heading. Each skill below links to the Google Cloud or AWS badge behind it. Altogether I've earned 82 badges on Credly (as of November 2026): 77 from Google Cloud, 4 from IBM SkillsBuild and 1 from AWS Academy.
+        Cloud is where I'm heading. These are the stages of shipping software on the cloud that I've trained on, and each one links to the Google Cloud or AWS badge behind it. Altogether I've earned 82 badges on Credly (as of November 2026): 77 from Google Cloud, 4 from IBM SkillsBuild and 1 from AWS Academy.
       </p>
 
-      <ul class="badge-list reveal">
-          <li>
-            <a class="badge-item" href="https://www.credly.com/badges/d175672a-fed6-4a70-85b6-fb4e88a3b214" target="_blank" rel="noopener">
-              <img src="assets/images/badges/terraform.webp" alt="" width="240" height="240" loading="lazy" />
-              <span class="badge-text">
-                <span class="badge-skill">Infrastructure as code (Terraform)</span>
-                <span class="badge-name">Build Infrastructure with Terraform on Google Cloud</span>
-                <span class="badge-meta">Google Cloud skill badge · Jul 2026</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="badge-item" href="https://www.credly.com/badges/afd68469-e201-40d3-91a0-bd1ab2ab09e4" target="_blank" rel="noopener">
-              <img src="assets/images/badges/kubernetes.webp" alt="" width="240" height="240" loading="lazy" />
-              <span class="badge-text">
-                <span class="badge-skill">Kubernetes</span>
-                <span class="badge-name">Deploy Kubernetes Applications on Google Cloud</span>
-                <span class="badge-meta">Google Cloud skill badge · Nov 2026</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="badge-item" href="https://www.credly.com/badges/15880984-b780-4157-8176-2beb8a0b3990" target="_blank" rel="noopener">
-              <img src="assets/images/badges/cicd.webp" alt="" width="240" height="240" loading="lazy" />
-              <span class="badge-text">
-                <span class="badge-skill">CI/CD pipelines</span>
-                <span class="badge-name">Implement CI/CD Pipelines on Google Cloud</span>
-                <span class="badge-meta">Google Cloud skill badge · Aug 2026</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="badge-item" href="https://www.credly.com/badges/3bfbf735-4143-41b6-8fe1-08bcead1bc42" target="_blank" rel="noopener">
-              <img src="assets/images/badges/devops.webp" alt="" width="240" height="240" loading="lazy" />
-              <span class="badge-text">
-                <span class="badge-skill">DevOps workflows</span>
-                <span class="badge-name">Implement DevOps Workflows in Google Cloud</span>
-                <span class="badge-meta">Google Cloud skill badge · Nov 2026</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="badge-item" href="https://www.credly.com/badges/8ca6011c-0ece-44f3-a60e-34dbf5c1eec4" target="_blank" rel="noopener">
-              <img src="assets/images/badges/cloud-run.webp" alt="" width="240" height="240" loading="lazy" />
-              <span class="badge-text">
-                <span class="badge-skill">Serverless (Cloud Run)</span>
-                <span class="badge-name">Develop Serverless Applications on Cloud Run</span>
-                <span class="badge-meta">Google Cloud skill badge · Sep 2026</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="badge-item" href="https://www.credly.com/badges/8bbbe0b0-2af8-4ae8-8568-d176e97b4161" target="_blank" rel="noopener">
-              <img src="assets/images/badges/secure-network.webp" alt="" width="240" height="240" loading="lazy" />
-              <span class="badge-text">
-                <span class="badge-skill">Cloud networking and security</span>
-                <span class="badge-name">Build a Secure Google Cloud Network</span>
-                <span class="badge-meta">Google Cloud skill badge · Nov 2026</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="badge-item" href="https://www.credly.com/badges/7a9e1d27-eef4-4e87-ad0e-90992aad9beb" target="_blank" rel="noopener">
-              <img src="assets/images/badges/monitoring.webp" alt="" width="240" height="240" loading="lazy" />
-              <span class="badge-text">
-                <span class="badge-skill">Monitoring and logging</span>
-                <span class="badge-name">Monitor and Log with Google Cloud Operations Suite</span>
-                <span class="badge-meta">Google Cloud skill badge · Jun 2026</span>
-              </span>
-            </a>
-          </li>
+      <ol class="infra reveal">
+        <li class="infra-stage">
+          <p class="infra-step"><span class="infra-no">01</span>Provision</p>
+          <p class="infra-what">Describe the infrastructure as code</p>
+          <ul class="infra-items">
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/d175672a-fed6-4a70-85b6-fb4e88a3b214" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/terraform.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Infrastructure as code (Terraform)</span>
+                    <span class="badge-name">Build Infrastructure with Terraform on Google Cloud</span>
+                    <span class="badge-meta">Google Cloud skill badge · Jul 2026</span>
+                  </span>
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li class="infra-stage">
+          <p class="infra-step"><span class="infra-no">02</span>Ship</p>
+          <p class="infra-what">Build, test and deploy every change</p>
+          <ul class="infra-items">
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/15880984-b780-4157-8176-2beb8a0b3990" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/cicd.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">CI/CD pipelines</span>
+                    <span class="badge-name">Implement CI/CD Pipelines on Google Cloud</span>
+                    <span class="badge-meta">Google Cloud skill badge · Aug 2026</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/3bfbf735-4143-41b6-8fe1-08bcead1bc42" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/devops.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">DevOps workflows</span>
+                    <span class="badge-name">Implement DevOps Workflows in Google Cloud</span>
+                    <span class="badge-meta">Google Cloud skill badge · Nov 2026</span>
+                  </span>
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li class="infra-stage">
+          <p class="infra-step"><span class="infra-no">03</span>Run</p>
+          <p class="infra-what">Containers and serverless in production</p>
+          <ul class="infra-items">
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/afd68469-e201-40d3-91a0-bd1ab2ab09e4" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/kubernetes.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Kubernetes</span>
+                    <span class="badge-name">Deploy Kubernetes Applications on Google Cloud</span>
+                    <span class="badge-meta">Google Cloud skill badge · Nov 2026</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/8ca6011c-0ece-44f3-a60e-34dbf5c1eec4" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/cloud-run.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Serverless (Cloud Run)</span>
+                    <span class="badge-name">Develop Serverless Applications on Cloud Run</span>
+                    <span class="badge-meta">Google Cloud skill badge · Sep 2026</span>
+                  </span>
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li class="infra-stage">
+          <p class="infra-step"><span class="infra-no">04</span>Secure and observe</p>
+          <p class="infra-what">Lock the network down, watch everything</p>
+          <ul class="infra-items">
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/8bbbe0b0-2af8-4ae8-8568-d176e97b4161" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/secure-network.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Cloud networking and security</span>
+                    <span class="badge-name">Build a Secure Google Cloud Network</span>
+                    <span class="badge-meta">Google Cloud skill badge · Nov 2026</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/7a9e1d27-eef4-4e87-ad0e-90992aad9beb" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/monitoring.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Monitoring and logging</span>
+                    <span class="badge-name">Monitor and Log with Google Cloud Operations Suite</span>
+                    <span class="badge-meta">Google Cloud skill badge · Jun 2026</span>
+                  </span>
+                </a>
+              </li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="infra-base reveal">
+        <p class="infra-base-label">Also on AWS</p>
+        <ul class="infra-items">
           <li>
             <a class="badge-item" href="https://www.credly.com/badges/c1983858-cfc6-436a-9cda-864be3e31f12" target="_blank" rel="noopener">
               <img src="assets/images/badges/aws-cloud-foundations.webp" alt="" width="240" height="240" loading="lazy" />
@@ -536,7 +617,8 @@
               </span>
             </a>
           </li>
-      </ul>
+        </ul>
+      </div>
 
       <a href="https://www.credly.com/users/aaronkp" class="btn-ghost cert-all" target="_blank" rel="noopener">See all 82 badges on Credly ↗</a>
 
@@ -662,34 +744,20 @@
         For opportunities, collaborations or questions, email is the quickest way to reach me.
       </p>
 
-      <div class="contact-info-list">
-
-        <div class="contact-info-item reveal">
-          <span class="contact-info-label">Email</span>
-          <span class="contact-info-value">
-            <a href="mailto:aaron12parayil@gmail.com">aaron12parayil@gmail.com</a>
-          </span>
+      <div class="ticket reveal">
+        <div class="ticket-head">
+          <p class="ticket-id">New ticket</p>
+          <p class="ticket-status"><span class="ticket-dot" aria-hidden="true"></span>Status: open</p>
         </div>
-
-        <div class="contact-info-item reveal">
-          <span class="contact-info-label">LinkedIn</span>
-          <span class="contact-info-value">
-            <a href="https://linkedin.com/in/aaronparayil" target="_blank" rel="noopener">linkedin.com/in/aaronparayil</a>
-          </span>
-        </div>
-
-        <div class="contact-info-item reveal">
-          <span class="contact-info-label">Credly</span>
-          <span class="contact-info-value">
-            <a href="https://www.credly.com/users/aaronkp" target="_blank" rel="noopener">credly.com/users/aaronkp</a>
-          </span>
-        </div>
-
-        <div class="contact-info-item reveal">
-          <span class="contact-info-label">Location</span>
-          <span class="contact-info-value">Bengaluru, Karnataka, India</span>
-        </div>
-
+        <dl class="ticket-fields">
+          <div><dt>Assignee</dt><dd>Aaron Koshy Parayil</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:aaron12parayil@gmail.com">aaron12parayil@gmail.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/aaronparayil" target="_blank" rel="noopener">linkedin.com/in/aaronparayil</a></dd></div>
+          <div><dt>Credly</dt><dd><a href="https://www.credly.com/users/aaronkp" target="_blank" rel="noopener">credly.com/users/aaronkp</a></dd></div>
+          <div><dt>Location</dt><dd>Bengaluru, India · <time class="local-time" datetime="">--:--</time> IST</dd></div>
+          <div><dt>Good for</dt><dd>Cloud roles and internships, collaborations, questions</dd></div>
+        </dl>
+        <a class="btn-primary ticket-open" href="mailto:aaron12parayil@gmail.com?subject=Hello%20from%20aaronkp.tech">Open a ticket by email <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -700,21 +768,19 @@
        FOOTER
   ══════════════════════════════════════════════════════════ -->
   <footer>
-    <!-- Live checks of my sites + last update (js/status.js; hidden without JS) -->
-    <div class="status-strip" aria-live="polite" hidden>
-      <p class="status-summary"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Checking my sites…</span></p>
-      <ul class="status-checks"></ul>
-      <p class="status-deploy"></p>
-      <p class="status-note">Checked from your browser</p>
+    <!-- Session report: health checks made from your browser on this visit (js/telemetry.js) -->
+    <div class="report">
+      <p class="report-title">Session report</p>
+      <ul class="report-list">
+        <li class="svc-bar" data-svc="site"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">aaronkp.tech</span><span class="svc-state"></span><span class="svc-ms"></span></li>
+        <li class="svc-bar" data-svc="raptorsense"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">RaptorSense site</span><span class="svc-state"></span><span class="svc-ms"></span></li>
+        <li class="svc-bar" data-svc="rigbuilder"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">Rig Builder</span><span class="svc-state"></span><span class="svc-ms"></span></li>
+      </ul>
+      <p class="report-stats">You've been here <span data-t="session">0s</span> · <span data-t="checks">0</span> health checks from your browser · <span data-t="failures">0</span> failed</p>
     </div>
 
     <div class="footer-bar">
       <p class="footer-copy">© 2026 Aaron Koshy Parayil · Bengaluru, India</p>
-
-      <!-- Live local time in Bengaluru (filled in by main.js; hidden without JS) -->
-      <p class="footer-time" hidden>
-        Bengaluru <time class="local-time" datetime="">--:--</time> IST
-      </p>
 
       <div class="footer-socials">
         <a href="https://github.com/aaronparayil" target="_blank" rel="noopener">GitHub</a>
@@ -747,19 +813,19 @@
           crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Hero skill tiles -->
-  <script src="js/roster.js?v=35"></script>
+  <script src="js/roster.js?v=40"></script>
 
   <!-- Footer status strip -->
-  <script src="js/status.js?v=35"></script>
+  <script src="js/telemetry.js?v=40"></script>
 
   <!-- Live RaptorSense stats from the GitHub API -->
-  <script src="js/live-stats.js?v=35"></script>
+  <script src="js/live-stats.js?v=40"></script>
 
   <!-- Uptime mini-game -->
-  <script src="js/game.js?v=35"></script>
+  <script src="js/game.js?v=40"></script>
 
   <!-- Main animations + interactions -->
-  <script src="js/main.js?v=35"></script>
+  <script src="js/main.js?v=40"></script>
 
 </body>
 </html>

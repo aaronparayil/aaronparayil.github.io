@@ -211,6 +211,7 @@
   function initHeroAnimation(pageRevealed) {
     gsap.set(['.hero-label', '.hero-tagline', '.hero-ctas'], { opacity: 0, y: 30 });
     gsap.set('.player-card', { opacity: 0, y: 40 });
+    gsap.set(['.sysbar', '.tpanel'], { opacity: 0, y: 20 });
     gsap.set('.hero-name', { opacity: 1 }); // parent visible
     gsap.set('.hero-name .name-line span', { yPercent: 110 });
 
@@ -228,6 +229,8 @@
       .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
       .to('.hero-ctas',    { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
       .to('.player-card', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, 0.5)
+      .to('.sysbar', { opacity: 1, y: 0, duration: 0.8 }, 0.2)
+      .to('.tpanel', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 }, 0.9)
       .add(() => document.querySelector('.player-card').classList.add('is-glint'), 1.2);
   }
 
@@ -444,9 +447,8 @@
      6. FOOTER CLOCK — live local time in Bengaluru
   ═══════════════════════════════════════════════════════════════ */
   function initLocalTime() {
-    const wrap = document.querySelector('.footer-time');
-    const el   = wrap && wrap.querySelector('.local-time');
-    if (!el || !window.Intl) return;
+    const els = document.querySelectorAll('.local-time');
+    if (!els.length || !window.Intl) return;
 
     const fmt = new Intl.DateTimeFormat('en-IN', {
       timeZone: 'Asia/Kolkata',
@@ -458,11 +460,12 @@
 
     const tick = () => {
       const now = new Date();
-      el.textContent = fmt.format(now).toUpperCase();
-      el.dateTime = now.toISOString();
+      els.forEach((el) => {
+        el.textContent = fmt.format(now).toUpperCase();
+        el.dateTime = now.toISOString();
+      });
     };
     tick();
-    wrap.hidden = false;
     setInterval(tick, 1000);
   }
 
