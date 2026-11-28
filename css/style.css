@@ -230,8 +230,8 @@ html.lenis,
   transform: translateY(32px);
 }
 
-/* Panel look (only the portrait card is boxed) */
-.player-card {
+/* Panel look (only the portrait card's faces are boxed) */
+.card-face {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -662,52 +662,106 @@ html.lenis,
   flex-wrap: wrap;
 }
 
-/* Right: portrait card above the keyboard */
+/* Right column: skill tiles, signature, portrait card */
 .hero-right {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
+  align-self: stretch;
+  min-height: 600px;
+  display: grid;
+  place-items: center;
 }
 
-.hero-keys {
-  width: min(500px, 100%);
-  padding: 12px 12px 10px;
-  border-radius: 14px;
+.roster {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.roster.is-ready {
+  opacity: 1;
+}
+
+.roster-tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 12px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--panel), var(--bg-alt));
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--tint) 22%, transparent), transparent 70%),
+    var(--panel);
+  transform-origin: 0 0;
+  transition: transform 0.9s var(--ease-out), border-color 0.4s ease;
+  will-change: transform;
 }
 
-.hero-keys canvas {
-  display: block;
-  width: 100%;
-  touch-action: manipulation;
+.roster-tile::after {
+  /* dim so the player card stays the hero */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 15, 21, 0.1), rgba(12, 15, 21, 0.55));
+  pointer-events: none;
 }
 
-.keys-hint {
-  margin-top: 0.55rem;
-  font-size: 0.78rem;
+/* Skill logo: an SVG used as a mask, filled with the tile's tint,
+   oversized and offset so it's cropped by the tile edge */
+.roster-logo {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--crop-y, 10%) * -1);
+  width: 92%;
+  aspect-ratio: 1;
+  transform: translateX(calc(-50% + var(--crop-x, 0%)));
+  background: var(--tint);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  opacity: 0.9;
+}
+
+.roster-name {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 1;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.8rem;
   color: var(--muted);
-  text-align: center;
 }
 
-.keys-hint-touch { display: none; }
+.roster-tile.is-selected {
+  border-color: var(--accent);
+}
 
-@media (pointer: coarse) {
-  .keys-hint-mouse { display: none; }
-  .keys-hint-touch { display: inline; }
+.roster-tile.is-selected .roster-name {
+  color: var(--text);
+}
+
+/* My signature, drawn in behind the portrait card: in front of the
+   tiles, behind the card, bigger than both so it spills past the card */
+.hero-sig {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  height: 102%;
+  width: auto;
+  translate: -50% -50%; /* not transform, so GSAP can move it too */
+  color: var(--accent);
+  overflow: visible;
+  pointer-events: none;
 }
 
 /* Portrait card */
 .player-card {
   position: relative;
   z-index: 10;
-  width: min(280px, 80%);
-  padding: 12px;
-  border-color: var(--line-2);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  width: min(330px, 86%);
+  transform-style: preserve-3d;
+  cursor: pointer;
   will-change: transform;
 }
 
@@ -784,13 +838,204 @@ html.lenis,
   color: var(--text);
 }
 
+/* ── Holo card: two faces stacked in one grid cell, flipped in 3D ── */
+.card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.player-card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  position: relative;
+  padding: 12px;
+  border-color: var(--line-2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 16px;
+}
+
+/* Foil: rainbow bands plus a glare spot, both following the cursor
+   (--mx/--my from js/main.js), mixed with color-dodge so they only
+   brighten what's under them */
+.card-foil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.28), transparent 42%),
+    linear-gradient(115deg, transparent 22%, rgba(255, 143, 63, 0.5) 36%, rgba(120, 170, 255, 0.42) 48%,
+                    rgba(205, 140, 255, 0.42) 58%, transparent 72%);
+  background-size: 100% 100%, 260% 260%;
+  background-position: center, var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.player-card:hover .card-foil {
+  opacity: 0.6;
+}
+
+/* One glint across the front when the card lands (and on touch screens,
+   which never hover) */
+.card-front::after {
+  content: '';
+  position: absolute;
+  inset: -20% -60%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 47%,
+                              rgba(255, 168, 102, 0.28) 50%, transparent 58%);
+  mix-blend-mode: screen;
+  transform: translateX(-70%);
+  opacity: 0;
+}
+
+.player-card.is-glint .card-front::after {
+  animation: card-glint 1.3s var(--ease-out) forwards;
+}
+
+@keyframes card-glint {
+  0%   { transform: translateX(-70%); opacity: 1; }
+  100% { transform: translateX(70%);  opacity: 1; }
+}
+
+.card-flip,
+.card-start {
+  display: none; /* need JS */
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.js .card-flip,
+.js .card-start {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.card-front .card-flip {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  right: 20px;
+  color: var(--text);
+  background: rgba(12, 15, 21, 0.7);
+}
+
+.card-flip:hover,
+.card-flip:focus-visible,
+.card-start:hover,
+.card-start:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.card-back-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.card-back-no {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.card-back-stats {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: space-evenly;
+  gap: 1.25rem 0.75rem;
+  margin: 0.75rem 0 0;
+}
+
+.card-back-stats div {
+  display: flex;
+  flex-direction: column-reverse; /* number above its label */
+  gap: 0.15rem;
+}
+
+.card-back-stats dd {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.8vw, 2.9rem);
+  line-height: 1;
+  color: var(--text);
+}
+
+.card-back-stats dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.card-back-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 1rem 0 0.9rem;
+}
+
+.card-back-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-start {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.card-start:hover,
+.card-start:focus-visible {
+  color: var(--on-accent);
+  background: var(--accent-hi);
+  border-color: var(--accent-hi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner { transition: none; }
+}
+
 /* Hidden until the GSAP entrance animation runs (only when JS is on) */
 .js .hero-label,
 .js .hero-name,
 .js .hero-tagline,
 .js .hero-ctas,
-.js .player-card,
-.js .hero-keys {
+.js .player-card {
   opacity: 0;
 }
 
@@ -802,7 +1047,11 @@ html.lenis,
     padding-bottom: 4rem;
   }
   .hero-right {
-    margin-top: 1.5rem;
+    min-height: 560px;
+    margin-top: 3rem; /* the top tile slot sits above the box; keep it off the buttons */
+  }
+  .hero-sig {
+    height: 125%; /* the column is narrow here: let it spill well past the card */
   }
 }
 
@@ -1604,47 +1853,6 @@ html.lenis,
 @media (max-width: 900px) {
   .contact-info-list {
     grid-template-columns: 1fr;
-  }
-}
-
-/* Contact list on the left, signature signing off on the right */
-.contact-bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: clamp(1.5rem, 4vw, 3rem);
-}
-
-.contact-bottom .contact-info-list {
-  flex: 1 1 auto;
-}
-
-.signoff {
-  flex: 0 0 auto;
-  margin: 0;
-  color: var(--text);
-}
-
-.signature {
-  display: block;
-  height: clamp(200px, 24vw, 320px);
-  width: auto;
-  overflow: visible;
-}
-
-@media (max-width: 900px) {
-  .contact-bottom {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .signoff {
-    align-self: flex-end;
-    margin-top: 1rem;
-  }
-
-  .signature {
-    height: 190px;
   }
 }
 

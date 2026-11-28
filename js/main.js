@@ -211,7 +211,6 @@
   function initHeroAnimation(pageRevealed) {
     gsap.set(['.hero-label', '.hero-tagline', '.hero-ctas'], { opacity: 0, y: 30 });
     gsap.set('.player-card', { opacity: 0, y: 40 });
-    gsap.set('.hero-keys', { opacity: 0, y: 30 });
     gsap.set('.hero-name', { opacity: 1 }); // parent visible
     gsap.set('.hero-name .name-line span', { yPercent: 110 });
 
@@ -229,7 +228,7 @@
       .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
       .to('.hero-ctas',    { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
       .to('.player-card', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, 0.5)
-      .to('.hero-keys', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, 0.75);
+      .add(() => document.querySelector('.player-card').classList.add('is-glint'), 1.2);
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -263,6 +262,56 @@
       tiltY(0);
       press(1);
     });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     2c. HOLO CARD — the foil follows the cursor; click, tap or the
+     Flip button turns the card over to its stats (live from GitHub)
+     and "Press start", which unlocks the hidden game (js/game.js).
+     Works without GSAP and with reduced motion (it flips instantly).
+  ═══════════════════════════════════════════════════════════════ */
+  function initPlayerCard() {
+    const card = document.querySelector('.player-card');
+    if (!card) return;
+    const front = card.querySelector('.card-front');
+    const back = card.querySelector('.card-back');
+    const flipBtn = front.querySelector('.card-flip');
+    const backButtons = back.querySelectorAll('button');
+
+    function setFlipped(flipped) {
+      card.classList.toggle('is-flipped', flipped);
+      flipBtn.setAttribute('aria-pressed', String(flipped));
+      front.setAttribute('aria-hidden', String(flipped));
+      back.setAttribute('aria-hidden', String(!flipped));
+      flipBtn.tabIndex = flipped ? -1 : 0;
+      backButtons.forEach((b) => { b.tabIndex = flipped ? 0 : -1; });
+    }
+
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-unlock-game]')) return; // game.js handles it
+      const wasFlipped = card.classList.contains('is-flipped');
+      setFlipped(!wasFlipped);
+      // Keep keyboard focus on the side you can see
+      if (e.target.closest('.card-flip')) (wasFlipped ? flipBtn : back.querySelector('.card-flip')).focus();
+    });
+
+    // Foil position, as percentages of the card
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+
+    // Live numbers from js/live-stats.js
+    const fill = (d) => {
+      if (!d) return;
+      card.querySelectorAll('[data-card]').forEach((el) => {
+        const v = d[el.dataset.card];
+        if (v !== undefined && v !== null) el.textContent = v;
+      });
+    };
+    fill(window.__liveStats);
+    document.addEventListener('livestats', (e) => fill(e.detail));
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -453,7 +502,7 @@
 
   /* ═══════════════════════════════════════════════════════════════
      8. HERO — the name drifts up line by line as you scroll away,
-     while the card and keyboard hang back
+     while the card hangs back and the signature behind it drifts
   ═══════════════════════════════════════════════════════════════ */
   function initHeroParallax() {
     const hero = document.querySelector('#hero');
@@ -467,6 +516,10 @@
     });
     gsap.to(['.hero-tagline', '.hero-ctas'], { y: -40, ease: 'none', scrollTrigger: { ...scrub } });
     gsap.to('.hero-right', { y: 90, ease: 'none', scrollTrigger: { ...scrub } });
+    // GSAP owns the signature's transform from here: centre it with percentages
+    // (the CSS translate is only for when GSAP isn't running)
+    gsap.set('.hero-sig', { translate: 'none', x: 0, y: 0, xPercent: -50, yPercent: -50 });
+    gsap.to('.hero-sig', { y: -70, rotation: -3, ease: 'none', scrollTrigger: { ...scrub } });
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -559,12 +612,13 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     11. SIGNATURE — signs off the page. The ink is a traced outline,
+     11. SIGNATURE — written in behind the portrait as the page opens.
+     The ink is a traced outline,
      revealed through a mask of pen lines (its centre lines, in writing
      order) that are drawn in one after another, like a pen moving
   ═══════════════════════════════════════════════════════════════ */
-  function initSignature() {
-    const svg = document.querySelector('.signature');
+  function initSignature(pageRevealed) {
+    const svg = document.querySelector('.hero-sig');
     if (!svg || !svg.querySelector('.sig-pen path')) return;
 
     const pens = [...svg.querySelectorAll('.sig-pen path')];
@@ -587,13 +641,10 @@
       }, i ? '>0.025' : 0);
     });
 
-    // Ease the whole signature, so the pen starts and finishes gently
-    ScrollTrigger.create({
-      trigger: svg,
-      start: 'bottom 92%',
-      once: true,
-      onEnter: () => gsap.to(pen, { progress: 1, duration: pen.duration(), ease: 'power1.inOut' }),
-    });
+    // Once the loader is gone and the card has landed, sign. Ease the whole
+    // signature so the pen starts and finishes gently.
+    pageRevealed.then(() => gsap.delayedCall(1.1, () =>
+      gsap.to(pen, { progress: 1, duration: pen.duration(), ease: 'power1.inOut' })));
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -604,7 +655,7 @@
 
     // A little something for whoever opens the console
     console.log(
-      '%cA-A-ron!%c  You found the console. Try hovering my first name on the page.',
+      '%cA-A-ron!%c  You found the console. Try hovering my first name, or flip my card over. A game is hiding somewhere.',
       'font: 700 20px sans-serif; color: #FF8F3F;',
       'font: 13px sans-serif; color: #8C95A8;'
     );
@@ -613,6 +664,7 @@
     initNavbar();
     initActiveNav();
     initLocalTime();
+    initPlayerCard();
 
     if (reducedMotion) {
       revealStatic();
@@ -630,7 +682,7 @@
       initProjectShowcase();
       initCardTilt();
       initScrollAnimations();
-      initSignature();
+      initSignature(pageRevealed);
 
       // Refresh ScrollTrigger after fonts/images load
       window.addEventListener('load', () => {

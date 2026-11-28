@@ -3,6 +3,8 @@
    Requests fly in towards the load balancer; send them to a server
    with room before it overloads. Red packets are attacks: zap them
    before they land. No dependencies; the loop only runs while playing.
+   It's an easter egg: hidden until you press start on the back of the
+   hero card, type "uptime", or enter the Konami code.
 ═══════════════════════════════════════════════════════════════ */
 (() => {
   'use strict';
@@ -19,8 +21,7 @@
   const startBtn = overlay.querySelector('.game-start');
   const bestEl   = overlay.querySelector('.game-best span');
 
-  // The section only exists for JS users
-  section.hidden = false;
+  // The section stays hidden until it's unlocked (see the end of this file)
 
   const C = {
     text: '#E8ECF5', muted: '#8C95A8', line: 'rgba(232, 236, 245, 0.10)',
@@ -501,6 +502,45 @@
   // Idle scene behind the start screen
   reset();
   resize();
+
+  /* ── Easter egg: unlocking the game ───────────────────────────── */
+  const UNLOCK_KEY = 'akp-uptime-unlocked';
+  const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+  const WORD = 'uptime';
+  let keys = [];
+
+  function unlock(go) {
+    const fresh = section.hidden;
+    section.hidden = false;
+    try { localStorage.setItem(UNLOCK_KEY, '1'); } catch (e) { /* fine: unlocked for this visit */ }
+    if (fresh) {
+      resize();
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+    if (!go) return;
+    const navH = (document.querySelector('.navbar-custom') || { offsetHeight: 0 }).offsetHeight;
+    if (window.__lenis) window.__lenis.scrollTo(section, { offset: -navH, duration: 1.4 });
+    else section.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => startBtn.focus({ preventScroll: true }), 900);
+  }
+
+  // Found it before, in this browser: it stays where it was
+  try { if (localStorage.getItem(UNLOCK_KEY)) unlock(false); } catch (e) { /* storage blocked */ }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-unlock-game]')) unlock(true);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if ((t && t.closest && t.closest('input, textarea, select')) || e.ctrlKey || e.metaKey || e.altKey) return;
+    keys = keys.concat(e.key.toLowerCase()).slice(-KONAMI.length);
+    const typed = keys.filter((k) => k.length === 1).join('');
+    if (typed.endsWith(WORD) || KONAMI.every((k, i) => keys[i] === k)) {
+      keys = [];
+      unlock(true);
+    }
+  });
   bestEl.textContent = best;
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (state !== 'playing') draw(); });
 })();
