@@ -31,7 +31,7 @@
     { x: 0.04, y: 0.02,  s: 0.90, z: 1 },
   ];
 
-  const SHUFFLE_EVERY = 3200; // ms
+  const SHUFFLE_EVERY = 7000; // ms: slow, so the tiles drift rather than jump
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function init() {

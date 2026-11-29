@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- ── Custom Styles ── -->
-  <link rel="stylesheet" href="css/style.css?v=41" />
+  <link rel="stylesheet" href="css/style.css?v=42" />
 
   <!-- Hero portrait loads early -->
   <link rel="preload" as="image" href="assets/images/aaron-portrait.webp?v=2" />
@@ -105,8 +105,6 @@
 
       <!-- Left: Text content -->
       <div class="hero-left">
-        <p class="eyebrow hero-label">Aspiring Cloud Engineer · Software Developer</p>
-
         <h1 class="hero-name" aria-label="Aaron Koshy Parayil">
           <!-- Easter egg: "A-A-ron" (Key & Peele, Substitute Teacher) -->
           <span class="name-line"><span><a href="https://www.youtube.com/watch?v=Dd7FixvoKBw" class="name-egg" target="_blank" rel="noopener" title="A-A-ron?" aria-label="Aaron (easter egg: opens the Key and Peele Substitute Teacher sketch on YouTube)"><i class="egg-a">A</i><i class="egg-a">A</i>ron</a></span></span>
@@ -184,7 +182,7 @@
 
         <!-- A holographic trading card: the foil follows the cursor, and it flips over
              (click, tap or the button) to show stats and a hidden way into the game -->
-        <article class="player-card" aria-label="Profile card">
+        <article class="player-card" tabindex="0" aria-label="Profile card. Select it to flip it over." title="Click to flip">
           <div class="card-inner">
             <div class="card-face card-front">
               <div class="player-photo">
@@ -199,25 +197,17 @@
                   <div><dt>Toolkit</dt><dd>AWS · GCP · Python · C#</dd></div>
                 </dl>
               </div>
-              <button type="button" class="card-flip" aria-pressed="false" aria-label="Flip the card to see stats">Flip <span aria-hidden="true">↻</span></button>
               <span class="card-foil" aria-hidden="true"></span>
             </div>
 
             <div class="card-face card-back" aria-hidden="true">
               <p class="card-back-head"><span>Stats</span><span class="card-back-no">AKP_ #01</span></p>
               <dl class="card-back-stats">
-                <div><dt>Credly badges</dt><dd>82</dd></div>
+                <div><dt>Credly badges</dt><dd>83</dd></div>
                 <div><dt>Google Cloud</dt><dd>77</dd></div>
-                <div><dt>RaptorSense downloads</dt><dd data-card="downloads">246</dd></div>
-                <div><dt>GitHub stars</dt><dd data-card="stars">21</dd></div>
-                <div><dt>Latest release</dt><dd data-card="version">v1.9</dd></div>
-                <div><dt>Internships</dt><dd>2</dd></div>
+                <div><dt>Merit Scholarship</dt><dd>Top 5%</dd></div>
+                <div><dt>Graduating</dt><dd>2027</dd></div>
               </dl>
-              <p class="card-back-note">RaptorSense numbers update live from GitHub</p>
-              <div class="card-back-foot">
-                <button type="button" class="card-start" data-unlock-game tabindex="-1">Press start <span aria-hidden="true">▸</span></button>
-                <button type="button" class="card-flip" tabindex="-1" aria-label="Flip the card back">Back <span aria-hidden="true">↻</span></button>
-              </div>
               <span class="card-foil" aria-hidden="true"></span>
             </div>
           </div>
@@ -244,11 +234,6 @@
         <p class="tp-value tp-value-text"><span data-t="deploy-ago">recently</span></p>
         <p class="tp-sub" data-t="deploy-msg">this site, from GitHub</p>
       </div>
-      <div class="tpanel">
-        <p class="tp-label">Credly badges</p>
-        <p class="tp-value">82</p>
-        <p class="tp-sub">77 Google Cloud · GKE, Terraform, CI/CD</p>
-      </div>
     </div>
   </section>
 
@@ -256,15 +241,20 @@
        The numbers are refreshed from GitHub by js/live-stats.js. -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <div class="marquee-group">
-        <span class="mq-item">Cloud engineering</span><span class="mq-dot"></span>
-        <span class="mq-item"><b data-mq="downloads">246</b> RaptorSense downloads</span><span class="mq-dot"></span>
-        <span class="mq-item"><b data-mq="stars">21</b> GitHub stars</span><span class="mq-dot"></span>
-        <span class="mq-item"><b>82</b> Credly badges</span><span class="mq-dot"></span>
-        <span class="mq-item">RaptorSense <b data-mq="version">v1.9</b></span><span class="mq-dot"></span>
-        <span class="mq-item">Software</span><span class="mq-dot"></span>
-        <span class="mq-item">Games</span><span class="mq-dot"></span>
-      </div>
+          <div class="marquee-group">
+            <span class="mq-item">Cloud engineering</span><span class="mq-dot"></span>
+            <span class="mq-item">DevOps</span><span class="mq-dot"></span>
+            <span class="mq-item">Kubernetes</span><span class="mq-dot"></span>
+            <span class="mq-item">Infrastructure as code</span><span class="mq-dot"></span>
+            <span class="mq-item">Site reliability</span><span class="mq-dot"></span>
+            <span class="mq-item">Platform engineering</span><span class="mq-dot"></span>
+            <span class="mq-item">Serverless</span><span class="mq-dot"></span>
+            <span class="mq-item">Cloud security</span><span class="mq-dot"></span>
+            <span class="mq-item">Data and AI</span><span class="mq-dot"></span>
+            <span class="mq-item">Digital twins</span><span class="mq-dot"></span>
+            <span class="mq-item">Game development</span><span class="mq-dot"></span>
+            <span class="mq-item">3D and XR</span><span class="mq-dot"></span>
+          </div>
     </div>
   </div>
 
@@ -452,7 +442,7 @@
             <p class="log-role">BCA (Honours), final year · graduating May 2027</p>
             <ul class="log-changes">
               <li>Building and maintaining RaptorSense, an open-source Windows app with public releases</li>
-              <li>Earned 82 Credly badges, 77 of them from Google Cloud</li>
+              <li>Earned 83 Credly badges, 77 of them from Google Cloud</li>
               <li>Merit Scholarship, top 5% of my batch</li>
             </ul>
           </div>
@@ -464,13 +454,15 @@
             <span class="log-date">Nov 2025 – Apr 2026</span>
           </div>
           <div class="log-body">
-            <h3 class="log-title">Christ University</h3>
+            <h3 class="log-title">Christ University · Twin Basket</h3>
             <p class="log-role">3D development intern (in-house)</p>
             <ul class="log-changes">
+              <li>Interned on Twin Basket, CHRIST's interdisciplinary project that turns basketball practice footage into a 3D digital twin of the player.</li>
               <li>Built a 3D avatar that copies a player's movements in real time, using motion-capture techniques.</li>
               <li>Built a virtual court with the real court's dimensions and interactive elements, for training simulations.</li>
               <li>Worked with faculty and researchers to make the avatar and the court more realistic.</li>
             </ul>
+            <a class="log-link" href="https://twinbasket.christuniversity.in/about" target="_blank" rel="noopener">See Twin Basket and its team ↗</a>
           </div>
         </li>
 
@@ -504,7 +496,7 @@
 
       <h2 class="section-title" id="skills-heading">Skills</h2>
       <p class="cert-lede">
-        Cloud is where I'm heading. These are the stages of shipping software on the cloud that I've trained on, and each one links to the Google Cloud or AWS badge behind it. Altogether I've earned 82 badges on Credly (as of November 2026): 77 from Google Cloud, 4 from IBM SkillsBuild and 1 from AWS Academy.
+        Cloud is where I'm heading. These are the stages of shipping software on the cloud that I've trained on, and each one links to the Google Cloud or AWS badge behind it. Altogether I've earned 83 badges on Credly (as of November 2026): 77 from Google Cloud, 4 from IBM SkillsBuild and 2 from AWS.
       </p>
 
       <ol class="infra reveal">
@@ -519,6 +511,16 @@
                     <span class="badge-skill">Infrastructure as code (Terraform)</span>
                     <span class="badge-name">Build Infrastructure with Terraform on Google Cloud</span>
                     <span class="badge-meta">Google Cloud skill badge · Jul 2026</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/fc34c954-9bd7-4bac-b689-80f507d695da" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/infra-aws-pros.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Multi-cloud (AWS to Google Cloud)</span>
+                    <span class="badge-name">Build Google Cloud Infrastructure for AWS Professionals</span>
+                    <span class="badge-meta">Google Cloud skill badge · Nov 2026</span>
                   </span>
                 </a>
               </li>
@@ -548,6 +550,16 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/b090e853-dddd-4341-b46d-35119aac76bf" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/secure-delivery.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Software supply chain security</span>
+                    <span class="badge-name">Secure Software Delivery</span>
+                    <span class="badge-meta">Google Cloud skill badge · Jul 2026</span>
+                  </span>
+                </a>
+              </li>
           </ul>
         </li>
         <li class="infra-stage">
@@ -574,6 +586,26 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/9f8aaa81-4166-4581-8833-76278864e37f" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/load-balancing.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Load balancing</span>
+                    <span class="badge-name">Build Global and Regional Load Balancing Solutions</span>
+                    <span class="badge-meta">Google Cloud badge · Aug 2026</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/f6e0a8df-b5ea-4c5a-b4d5-9c87f89bb9b6" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/gke-costs.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Cost optimisation (GKE)</span>
+                    <span class="badge-name">Optimize Costs for Google Kubernetes Engine</span>
+                    <span class="badge-meta">Google Cloud skill badge · Jul 2026</span>
+                  </span>
+                </a>
+              </li>
           </ul>
         </li>
         <li class="infra-stage">
@@ -591,6 +623,16 @@
                 </a>
               </li>
               <li>
+                <a class="badge-item" href="https://www.credly.com/badges/c52a742c-3d17-49cd-ae40-8308996e777e" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/security-command-center.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Threat detection</span>
+                    <span class="badge-name">Mitigate Threats and Vulnerabilities with Security Command Center</span>
+                    <span class="badge-meta">Google Cloud skill badge · Jul 2026</span>
+                  </span>
+                </a>
+              </li>
+              <li>
                 <a class="badge-item" href="https://www.credly.com/badges/7a9e1d27-eef4-4e87-ad0e-90992aad9beb" target="_blank" rel="noopener">
                   <img src="assets/images/badges/monitoring.webp" alt="" width="240" height="240" loading="lazy" />
                   <span class="badge-text">
@@ -600,13 +642,53 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="badge-item" href="https://www.credly.com/badges/76b289e3-7ee4-4e0c-b755-cb26ee77037b" target="_blank" rel="noopener">
+                  <img src="assets/images/badges/prometheus.webp" alt="" width="240" height="240" loading="lazy" />
+                  <span class="badge-text">
+                    <span class="badge-skill">Metrics with Prometheus</span>
+                    <span class="badge-name">Monitor Environments with Google Cloud Managed Service for Prometheus</span>
+                    <span class="badge-meta">Google Cloud skill badge · Oct 2026</span>
+                  </span>
+                </a>
+              </li>
           </ul>
         </li>
       </ol>
 
       <div class="infra-base reveal">
-        <p class="infra-base-label">Also on AWS</p>
+        <p class="infra-base-label">Also: data, AI and AWS</p>
         <ul class="infra-items">
+          <li>
+            <a class="badge-item" href="https://www.credly.com/badges/dc1defa6-eeb0-4f8e-b94e-1a03efe28216" target="_blank" rel="noopener">
+              <img src="assets/images/badges/adk-agents.webp" alt="" width="240" height="240" loading="lazy" />
+              <span class="badge-text">
+                <span class="badge-skill">AI agents</span>
+                <span class="badge-name">Engineer AI Agents with Agent Development Kit (ADK)</span>
+                <span class="badge-meta">Google Cloud badge · Jul 2026</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="badge-item" href="https://www.credly.com/badges/fbdd1085-6282-4343-ab76-0d99086443ea" target="_blank" rel="noopener">
+              <img src="assets/images/badges/vertex-gemini.webp" alt="" width="240" height="240" loading="lazy" />
+              <span class="badge-text">
+                <span class="badge-skill">Generative AI (Vertex AI)</span>
+                <span class="badge-name">Explore Generative AI with the Vertex AI Gemini API</span>
+                <span class="badge-meta">Google Cloud skill badge · Sep 2026</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="badge-item" href="https://www.credly.com/badges/216bfa34-fada-44c7-a688-255eb48a080b" target="_blank" rel="noopener">
+              <img src="assets/images/badges/bigquery-warehouse.webp" alt="" width="240" height="240" loading="lazy" />
+              <span class="badge-text">
+                <span class="badge-skill">Data warehousing (BigQuery)</span>
+                <span class="badge-name">Build a Data Warehouse with BigQuery</span>
+                <span class="badge-meta">Google Cloud skill badge · Jul 2026</span>
+              </span>
+            </a>
+          </li>
           <li>
             <a class="badge-item" href="https://www.credly.com/badges/c1983858-cfc6-436a-9cda-864be3e31f12" target="_blank" rel="noopener">
               <img src="assets/images/badges/aws-cloud-foundations.webp" alt="" width="240" height="240" loading="lazy" />
@@ -617,10 +699,20 @@
               </span>
             </a>
           </li>
+          <li>
+            <a class="badge-item" href="https://www.credly.com/badges/a5330e76-4985-487a-bffa-7414d6066ce0" target="_blank" rel="noopener">
+              <img src="assets/images/badges/aws-ai-practitioner.webp" alt="" width="240" height="240" loading="lazy" />
+              <span class="badge-text">
+                <span class="badge-skill">AI on AWS</span>
+                <span class="badge-name">AWS SimuLearn: AI Practitioner</span>
+                <span class="badge-meta">AWS training badge · Nov 2026</span>
+              </span>
+            </a>
+          </li>
         </ul>
       </div>
 
-      <a href="https://www.credly.com/users/aaronkp" class="btn-ghost cert-all" target="_blank" rel="noopener">See all 82 badges on Credly ↗</a>
+      <a href="https://www.credly.com/users/aaronkp" class="btn-ghost cert-all" target="_blank" rel="noopener">See all 83 badges on Credly ↗</a>
 
       <h3 class="skills-sub">Also</h3>
       <div class="skills-grid">
@@ -631,15 +723,13 @@
             <span class="skill-tag">Unity</span>
             <span class="skill-tag">Blender</span>
             <span class="skill-tag">Python</span>
-            <span class="skill-tag">C# / .NET</span>
             <span class="skill-tag">AWS</span>
             <span class="skill-tag">GCP</span>
             <span class="skill-tag">React.js</span>
             <span class="skill-tag">HTML</span>
             <span class="skill-tag">CSS</span>
             <span class="skill-tag">SQL</span>
-            <span class="skill-tag">SQLAlchemy</span>
-            <span class="skill-tag">MS Excel</span>
+            <span class="skill-tag">MS Office suite</span>
           </div>
         </div>
 
@@ -670,34 +760,101 @@
   </section>
 
   <!-- ══════════════════════════════════════════════════════════
-       PLAY — "Uptime", a tiny load-balancing game (js/game.js).
+       ARCADE — hidden until it is unlocked (js/game.js): Uptime, Ship it, On call.
        Hidden until the script runs, so no-JS visitors never see it.
   ══════════════════════════════════════════════════════════ -->
   <section id="play" class="section-wrapper play" aria-labelledby="play-heading" hidden>
     <div class="container-custom">
 
-      <h2 class="section-title" id="play-heading">Uptime</h2>
+      <h2 class="section-title" id="play-heading">Arcade</h2>
+      <p class="cert-lede">You found the hidden arcade: three tiny games about the job I'm training for.</p>
 
-      <div class="play-layout">
-        <div class="play-intro">
-          <p class="play-lede">A tiny game about the job I'm training for: keeping servers alive.</p>
-          <p class="play-text">You're the load balancer. Send each request to a server with room before it overloads. Red packets are attacks, so block them. Traffic only gets heavier.</p>
-          <ul class="play-keys" aria-label="Controls">
-            <li class="keys-mouse"><kbd>Click</kbd> a server to route traffic</li>
-            <li class="keys-mouse"><kbd>1</kbd>–<kbd>4</kbd> or <kbd>↑</kbd><kbd>↓</kbd> switch servers</li>
-            <li class="keys-mouse"><kbd>Click</kbd> a red packet, or <kbd>Space</kbd> for a firewall sweep</li>
-            <li class="keys-touch"><kbd>Tap</kbd> a server to route traffic</li>
-            <li class="keys-touch"><kbd>Tap</kbd> a red packet to block it</li>
-          </ul>
+      <div class="arcade-tabs" role="tablist" aria-label="Games">
+        <button type="button" class="arcade-tab" role="tab" id="tab-uptime" aria-controls="game-uptime" aria-selected="true">Uptime</button>
+        <button type="button" class="arcade-tab" role="tab" id="tab-stack" aria-controls="game-stack" aria-selected="false" tabindex="-1">Ship it</button>
+        <button type="button" class="arcade-tab" role="tab" id="tab-oncall" aria-controls="game-oncall" aria-selected="false" tabindex="-1">On call</button>
+      </div>
+
+      <!-- Game 1: Uptime (js/game.js) -->
+      <div class="arcade-panel" id="game-uptime" role="tabpanel" aria-labelledby="tab-uptime">
+        <div class="play-layout">
+          <div class="play-intro">
+            <p class="play-lede">A tiny game about the job I'm training for: keeping servers alive.</p>
+            <p class="play-text">You're the load balancer. Send each request to a server with room before it overloads. Red packets are attacks, so block them. Traffic only gets heavier.</p>
+            <ul class="play-keys" aria-label="Controls">
+              <li class="keys-mouse"><kbd>Click</kbd> a server to route traffic</li>
+              <li class="keys-mouse"><kbd>1</kbd>–<kbd>4</kbd> or <kbd>↑</kbd><kbd>↓</kbd> switch servers</li>
+              <li class="keys-mouse"><kbd>Click</kbd> a red packet, or <kbd>Space</kbd> for a firewall sweep</li>
+              <li class="keys-touch"><kbd>Tap</kbd> a server to route traffic</li>
+              <li class="keys-touch"><kbd>Tap</kbd> a red packet to block it</li>
+            </ul>
+          </div>
+
+          <div class="game-shell">
+            <canvas id="uptime-game" tabindex="0" aria-label="Uptime: a load-balancing mini-game. Route requests to servers with spare capacity and block red attack packets."></canvas>
+            <div class="game-overlay">
+              <p class="game-title">Uptime</p>
+              <p class="game-msg">Keep every server up for as long as you can.</p>
+              <button type="button" class="btn-primary game-start">Start</button>
+              <p class="game-best">Best: <span>0</span> served</p>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="game-shell">
-          <canvas id="uptime-game" tabindex="0" aria-label="Uptime: a load-balancing mini-game. Route requests to servers with spare capacity and block red attack packets."></canvas>
-          <div class="game-overlay">
-            <p class="game-title">Uptime</p>
-            <p class="game-msg">Keep every server up for as long as you can.</p>
-            <button type="button" class="btn-primary game-start">Start</button>
-            <p class="game-best">Best: <span>0</span> served</p>
+      <!-- Game 2: Ship it, stack containers onto the cluster (js/arcade-stack.js) -->
+      <div class="arcade-panel" id="game-stack" role="tabpanel" aria-labelledby="tab-stack" hidden>
+        <div class="play-layout">
+          <div class="play-intro">
+            <p class="play-lede">Stack containers onto the cluster, as high as it goes.</p>
+            <p class="play-text">Each container slides across; drop it onto the stack. Whatever hangs over the edge gets cut off, so the next one is narrower. Land it dead centre to keep its full width.</p>
+            <ul class="play-keys" aria-label="Controls">
+              <li class="keys-mouse"><kbd>Click</kbd> or <kbd>Space</kbd> to drop</li>
+              <li class="keys-touch"><kbd>Tap</kbd> to drop</li>
+            </ul>
+          </div>
+
+          <div class="game-shell">
+            <canvas id="stack-game" tabindex="0" aria-label="Ship it: a stacking game. Drop each sliding container onto the stack; overhangs are cut off."></canvas>
+            <div class="game-overlay">
+              <p class="game-title">Ship it</p>
+              <p class="game-msg">How many containers can you ship before the stack topples?</p>
+              <button type="button" class="btn-primary game-start">Start</button>
+              <p class="game-best">Best: <span>0</span> shipped</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 3: On call, type the fix before the incident breaches its SLA (js/arcade-oncall.js) -->
+      <div class="arcade-panel" id="game-oncall" role="tabpanel" aria-labelledby="tab-oncall" hidden>
+        <div class="play-layout">
+          <div class="play-intro">
+            <p class="play-lede">You're on call. Type the fix before each incident breaches its SLA.</p>
+            <p class="play-text">Incidents page in with the command that fixes them. Type it and press Enter. Three breaches and it's time for the postmortem. They come faster the longer you last.</p>
+            <ul class="play-keys" aria-label="Controls">
+              <li>Type the command, then <kbd>Enter</kbd></li>
+              <li><kbd>Esc</kbd> clears what you've typed</li>
+            </ul>
+          </div>
+
+          <div class="game-shell oncall-shell">
+            <div class="oncall-head">
+              <p class="oncall-pager"><span class="oncall-dot" aria-hidden="true"></span>Pager</p>
+              <p class="oncall-score">Resolved <b data-oc="resolved">0</b></p>
+              <p class="oncall-lives" aria-label="SLA breaches left"><span data-oc="lives">●●●</span></p>
+            </div>
+            <ol class="oncall-board" aria-live="polite"></ol>
+            <label class="oncall-prompt">
+              <span aria-hidden="true">$</span>
+              <input class="oncall-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the fix and press Enter" placeholder="type the fix, press Enter" disabled />
+            </label>
+            <div class="game-overlay">
+              <p class="game-title">On call</p>
+              <p class="game-msg">Keep production up for as long as you can.</p>
+              <button type="button" class="btn-primary game-start">Start shift</button>
+              <p class="game-best">Best: <span>0</span> resolved</p>
+            </div>
           </div>
         </div>
       </div>
@@ -827,19 +984,21 @@
           crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Hero skill tiles -->
-  <script src="js/roster.js?v=41"></script>
+  <script src="js/roster.js?v=42"></script>
 
   <!-- Footer status strip -->
-  <script src="js/telemetry.js?v=41"></script>
+  <script src="js/telemetry.js?v=42"></script>
 
   <!-- Live RaptorSense stats from the GitHub API -->
-  <script src="js/live-stats.js?v=41"></script>
+  <script src="js/live-stats.js?v=42"></script>
 
   <!-- Uptime mini-game -->
-  <script src="js/game.js?v=41"></script>
+  <script src="js/game.js?v=42"></script>
+  <script src="js/arcade-stack.js?v=42"></script>
+  <script src="js/arcade-oncall.js?v=42"></script>
 
   <!-- Main animations + interactions -->
-  <script src="js/main.js?v=41"></script>
+  <script src="js/main.js?v=42"></script>
 
 </body>
 </html>

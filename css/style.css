@@ -803,10 +803,6 @@ html.lenis,
   font-variant-numeric: tabular-nums;
 }
 
-.hero-label {
-  margin-bottom: 1.5rem;
-}
-
 .hero-name {
   font-family: var(--font-head);
   font-weight: 700;
@@ -876,6 +872,11 @@ html.lenis,
   opacity: 1;
 }
 
+.roster-tile:hover {
+  opacity: 1;
+  border-color: var(--line-2);
+}
+
 .roster-tile {
   position: absolute;
   top: 0;
@@ -887,7 +888,9 @@ html.lenis,
     linear-gradient(160deg, color-mix(in srgb, var(--tint) 22%, transparent), transparent 70%),
     var(--panel);
   transform-origin: 0 0;
-  transition: transform 0.9s var(--ease-out), border-color 0.4s ease;
+  /* faded into the background until you point at one */
+  opacity: 0.22;
+  transition: transform 1.6s var(--ease-out), border-color 0.4s ease, opacity 0.45s ease;
   will-change: transform;
 }
 
@@ -1109,45 +1112,10 @@ html.lenis,
   100% { transform: translateX(70%);  opacity: 1; }
 }
 
-.card-flip,
-.card-start {
-  display: none; /* need JS */
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: none;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
-  cursor: pointer;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.js .card-flip,
-.js .card-start {
-  display: inline-flex;
-  gap: 0.35rem;
-  align-items: center;
-}
-
-.card-front .card-flip {
-  position: absolute;
-  z-index: 5;
-  top: 20px;
-  right: 20px;
-  color: var(--text);
-  background: rgba(12, 15, 21, 0.7);
-}
-
-.card-flip:hover,
-.card-flip:focus-visible,
-.card-start:hover,
-.card-start:focus-visible {
-  color: var(--accent);
-  border-color: var(--accent);
+.player-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--radius);
 }
 
 .card-back-head {
@@ -1195,37 +1163,11 @@ html.lenis,
   color: var(--muted);
 }
 
-.card-back-note {
-  font-size: 0.72rem;
-  color: var(--muted);
-  margin: 1rem 0 0.9rem;
-}
-
-.card-back-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.card-start {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.card-start:hover,
-.card-start:focus-visible {
-  color: var(--on-accent);
-  background: var(--accent-hi);
-  border-color: var(--accent-hi);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card-inner { transition: none; }
 }
 
 /* Hidden until the GSAP entrance animation runs (only when JS is on) */
-.js .hero-label,
 .js .hero-name,
 .js .hero-tagline,
 .js .hero-ctas,
@@ -1594,7 +1536,7 @@ html.lenis,
 
 .infra-base {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
   margin-bottom: 2rem;
   padding-top: 1rem;
@@ -1603,13 +1545,15 @@ html.lenis,
 
 .infra-base-label {
   flex: 0 0 auto;
+  padding-top: 1.1rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--muted);
 }
 
 .infra-base .infra-items {
-  flex: 0 1 420px;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
 
 @media (max-width: 1000px) {
@@ -2125,6 +2069,200 @@ html.lenis,
   }
 }
 
+/* Arcade: tabs, one game on show at a time */
+.arcade-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.arcade-tab {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.arcade-tab:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.arcade-tab[aria-selected="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.arcade-panel[hidden] {
+  display: none;
+}
+
+/* On call: a pager board, a list of incidents, a shell prompt */
+.oncall-shell {
+  aspect-ratio: auto;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+}
+
+/* The start / postmortem screen matches the other games */
+.oncall-shell .game-overlay {
+  font-family: var(--font-body);
+}
+
+.oncall-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.oncall-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+.oncall-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.oncall-shell.is-live .oncall-dot {
+  background: #FF4D5E;
+  animation: oc-blink 1s steps(2, start) infinite;
+}
+
+@keyframes oc-blink { to { visibility: hidden; } }
+
+.oncall-score b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.oncall-lives {
+  color: #FF4D5E;
+  letter-spacing: 0.15em;
+}
+
+.oncall-board {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+
+.oc-incident {
+  position: relative;
+  padding: 0.7rem 0.9rem 0.85rem;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--bg-alt);
+  overflow: hidden;
+  animation: oc-in 0.3s var(--ease-out);
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s ease;
+}
+
+@keyframes oc-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+.oc-incident.is-target { border-color: var(--accent); }
+.oc-incident.is-urgent { border-color: #FF4D5E; }
+.oc-incident.is-resolved { opacity: 0; transform: translateX(24px); border-color: var(--ok); }
+.oc-incident.is-breached { opacity: 0; transform: scale(0.96); background: rgba(255, 77, 94, 0.15); }
+
+.oc-title {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.oc-cmd {
+  font-size: 0.95rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.oc-typed {
+  color: var(--accent);
+}
+
+.oc-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--line);
+}
+
+.oc-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.oc-incident.is-urgent .oc-bar span { background: #FF4D5E; }
+
+.oncall-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.oncall-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.oncall-input::placeholder {
+  color: var(--muted);
+}
+
+.oncall-shell.is-miss .oncall-prompt {
+  animation: oc-shake 0.3s;
+}
+
+@keyframes oc-shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@media (max-width: 560px) {
+  .oncall-shell { aspect-ratio: auto; min-height: 460px; }
+}
+
 /* ── 10. EXPERIENCE — a changelog ──────────────────────────── */
 .changelog {
   position: relative;
@@ -2216,6 +2354,20 @@ html.lenis,
 }
 
 /* "+" like an added line in a diff */
+.log-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 1px solid currentColor;
+  transition: color var(--transition-fast);
+}
+
+.log-link:hover {
+  color: var(--accent-hi);
+}
+
 .log-changes li::before {
   content: '+';
   position: absolute;

@@ -3,8 +3,8 @@
    Requests fly in towards the load balancer; send them to a server
    with room before it overloads. Red packets are attacks: zap them
    before they land. No dependencies; the loop only runs while playing.
-   It's an easter egg: hidden until you press start on the back of the
-   hero card, type "uptime", or enter the Konami code.
+   It lives in the hidden arcade (see the end of this file for the ways
+   in), next to js/arcade-stack.js and js/arcade-oncall.js.
 ═══════════════════════════════════════════════════════════════ */
 (() => {
   'use strict';
@@ -503,10 +503,13 @@
   reset();
   resize();
 
-  /* ── Easter egg: unlocking the game ───────────────────────────── */
+  /* ── Easter egg: unlocking the arcade ─────────────────────────────
+     Hidden ways in: the Konami code, typing "arcade" (or "uptime")
+     anywhere, or clicking the green status dot in the system bar five
+     times in a row. Once found, it stays unlocked in this browser. */
   const UNLOCK_KEY = 'akp-uptime-unlocked';
   const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
-  const WORD = 'uptime';
+  const WORDS = ['arcade', 'uptime'];
   let keys = [];
 
   function unlock(go) {
@@ -521,26 +524,63 @@
     const navH = (document.querySelector('.navbar-custom') || { offsetHeight: 0 }).offsetHeight;
     if (window.__lenis) window.__lenis.scrollTo(section, { offset: -navH, duration: 1.4 });
     else section.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => startBtn.focus({ preventScroll: true }), 900);
+    setTimeout(() => {
+      const tab = section.querySelector('.arcade-tab[aria-selected="true"]');
+      if (tab) tab.focus({ preventScroll: true });
+    }, 900);
   }
 
   // Found it before, in this browser: it stays where it was
   try { if (localStorage.getItem(UNLOCK_KEY)) unlock(false); } catch (e) { /* storage blocked */ }
-
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-unlock-game]')) unlock(true);
-  });
 
   window.addEventListener('keydown', (e) => {
     const t = e.target;
     if ((t && t.closest && t.closest('input, textarea, select')) || e.ctrlKey || e.metaKey || e.altKey) return;
     keys = keys.concat(e.key.toLowerCase()).slice(-KONAMI.length);
     const typed = keys.filter((k) => k.length === 1).join('');
-    if (typed.endsWith(WORD) || KONAMI.every((k, i) => keys[i] === k)) {
+    if (WORDS.some((w) => typed.endsWith(w)) || KONAMI.every((k, i) => keys[i] === k)) {
       keys = [];
       unlock(true);
     }
   });
+
+  // Five quick clicks on the system bar's status dot
+  const statusDot = document.querySelector('.sys-status');
+  if (statusDot) {
+    let clicks = [];
+    statusDot.addEventListener('click', () => {
+      const now = Date.now();
+      clicks = clicks.filter((t) => now - t < 2500).concat(now);
+      if (clicks.length >= 5) { clicks = []; unlock(true); }
+    });
+  }
+
+  /* ── Arcade tabs: one game at a time ─────────────────────────── */
+  const tabs = [...section.querySelectorAll('.arcade-tab')];
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    // Each game pauses itself when it isn't the one on show
+    document.dispatchEvent(new CustomEvent('arcade:switch', { detail: tab.getAttribute('aria-controls') }));
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab, false));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      selectTab(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  document.addEventListener('arcade:switch', (e) => {
+    if (e.detail !== 'game-uptime' && state === 'playing') pause();
+  });
+
   bestEl.textContent = best;
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (state !== 'playing') draw(); });
 })();

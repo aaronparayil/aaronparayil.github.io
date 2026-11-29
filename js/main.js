@@ -209,7 +209,7 @@
      2. HERO ENTRANCE ANIMATION (GSAP Timeline)
   ═══════════════════════════════════════════════════════════════ */
   function initHeroAnimation(pageRevealed) {
-    gsap.set(['.hero-label', '.hero-tagline', '.hero-ctas'], { opacity: 0, y: 30 });
+    gsap.set(['.hero-tagline', '.hero-ctas'], { opacity: 0, y: 30 });
     gsap.set('.player-card', { opacity: 0, y: 40 });
     gsap.set(['.sysbar', '.tpanel'], { opacity: 0, y: 20 });
     gsap.set('.hero-name', { opacity: 1 }); // parent visible
@@ -219,7 +219,7 @@
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, paused: true });
     pageRevealed.then(() => gsap.delayedCall(0.25, () => tl.play()));
 
-    tl.to('.hero-label', { opacity: 1, y: 0, duration: 0.8 })
+    tl.to({}, { duration: 0.8 }) // a beat before the name rises
       .to('.hero-name .name-line span', {
         yPercent: 0,
         duration: 1.1,
@@ -268,9 +268,8 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     2c. HOLO CARD — the foil follows the cursor; click, tap or the
-     Flip button turns the card over to its stats (live from GitHub)
-     and "Press start", which unlocks the hidden game (js/game.js).
+     2c. HOLO CARD — the foil follows the cursor; clicking or tapping
+     the card (or Enter / Space) turns it over to its stats.
      Works without GSAP and with reduced motion (it flips instantly).
   ═══════════════════════════════════════════════════════════════ */
   function initPlayerCard() {
@@ -278,24 +277,21 @@
     if (!card) return;
     const front = card.querySelector('.card-front');
     const back = card.querySelector('.card-back');
-    const flipBtn = front.querySelector('.card-flip');
-    const backButtons = back.querySelectorAll('button');
 
-    function setFlipped(flipped) {
+    function flip() {
+      const flipped = !card.classList.contains('is-flipped');
       card.classList.toggle('is-flipped', flipped);
-      flipBtn.setAttribute('aria-pressed', String(flipped));
       front.setAttribute('aria-hidden', String(flipped));
       back.setAttribute('aria-hidden', String(!flipped));
-      flipBtn.tabIndex = flipped ? -1 : 0;
-      backButtons.forEach((b) => { b.tabIndex = flipped ? 0 : -1; });
     }
 
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('[data-unlock-game]')) return; // game.js handles it
-      const wasFlipped = card.classList.contains('is-flipped');
-      setFlipped(!wasFlipped);
-      // Keep keyboard focus on the side you can see
-      if (e.target.closest('.card-flip')) (wasFlipped ? flipBtn : back.querySelector('.card-flip')).focus();
+    // The whole card is the control: click or tap it, or Enter / Space
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flip();
+      }
     });
 
     // Foil position, as percentages of the card
@@ -304,17 +300,6 @@
       card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
       card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
     });
-
-    // Live numbers from js/live-stats.js
-    const fill = (d) => {
-      if (!d) return;
-      card.querySelectorAll('[data-card]').forEach((el) => {
-        const v = d[el.dataset.card];
-        if (v !== undefined && v !== null) el.textContent = v;
-      });
-    };
-    fill(window.__liveStats);
-    document.addEventListener('livestats', (e) => fill(e.detail));
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -658,7 +643,7 @@
 
     // A little something for whoever opens the console
     console.log(
-      '%cA-A-ron!%c  You found the console. Try hovering my first name, or flip my card over. A game is hiding somewhere.',
+      '%cA-A-ron!%c  You found the console. Try hovering my first name, or flip my card. There is an arcade hidden here too: try the Konami code.',
       'font: 700 20px sans-serif; color: #FF8F3F;',
       'font: 13px sans-serif; color: #8C95A8;'
     );
